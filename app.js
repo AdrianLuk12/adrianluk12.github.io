@@ -645,17 +645,63 @@ function start() {
     ctx.roundRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4, 18);
     ctx.fill();
     ctx.shadowColor = "transparent";
-    try {
-      ctx.drawElementImage(c.el, -w / 2, -h / 2, w, h);
-    } catch {}
+    const cached = snapshots.get(c);
+    if (cached) ctx.drawImage(cached.canvas, -w / 2, -h / 2, w, h);
     ctx.restore();
   }
 
-  function render() {
+  // Chrome drops whole text lines from an element snapshot drawn at a transform
+  // that differs from the previous frame's. So each card is drawn once at a fixed
+  // scale into its own bitmap, and only the bitmaps are animated.
+  const snapshots = new Map();
+  const staleCards = new Set(cards);
+
+  function snapshotScale(c) {
+    return Math.min(view.dpr * 1.5, canvas.width / c.w, canvas.height / c.h);
+  }
+
+  function refreshSnapshots() {
+    for (const c of cards) {
+      const k = snapshotScale(c);
+      const cached = snapshots.get(c);
+      if (cached && cached.k === k && cached.w === c.w && cached.h === c.h && !staleCards.has(c)) continue;
+      const sw = Math.ceil(c.w * k), sh = Math.ceil(c.h * k);
+      ctx.reset();
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      try {
+        ctx.drawElementImage(c.el, 0, 0, c.w, c.h, { preserveElementGeometry: true });
+      } catch {
+        continue;
+      }
+      const bitmap = cached?.canvas ?? document.createElement("canvas");
+      bitmap.width = sw;
+      bitmap.height = sh;
+      bitmap.getContext("2d").drawImage(canvas, 0, 0, sw, sh, 0, 0, sw, sh);
+      snapshots.set(c, { canvas: bitmap, k, w: c.w, h: c.h });
+      staleCards.delete(c);
+    }
+  }
+
+  function syncGeometry(order) {
+    for (const c of order) {
+      const m = c.matrix.translate(-c.w / 2, -c.h / 2);
+      canvas.updateElementGeometry(c.el, { canvasTransform: m });
+    }
+  }
+
+  function render(event) {
+    for (const el of event?.changedElements ?? []) {
+      const c = byId[el.closest(".card")?.dataset.id];
+      if (c) staleCards.add(c);
+    }
+    refreshSnapshots();
     ctx.reset();
+    ctx.imageSmoothingQuality = "high";
     ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     const top = focus.card || focus.leaving;
-    for (const c of drawOrder()) {
+    const order = drawOrder();
+    syncGeometry(order);
+    for (const c of order) {
       if (c === top) continue;
       drawCard(c);
     }
