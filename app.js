@@ -404,7 +404,7 @@ function fallback() {
       return { key: el, p0: { x: r.left + 18, y: r.top }, p1: { x: r.right - 18, y: r.top }, blocked: () => false };
     }));
   scroller.addEventListener("click", (event) => {
-    if (!event.target.closest(".card, .fallback__notice")) jungle.leapTo(event.clientX, event.clientY);
+    if (!event.target.closest(".card")) jungle.leapTo(event.clientX, event.clientY);
   });
 }
 

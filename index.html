@@ -31,7 +31,10 @@
   <canvas id="stage" content="drawable" layoutsubtree aria-label="Portfolio canvas">
     <article class="card card--hero" drawable data-id="hero">
       <button type="button" class="card__close" data-action="close" aria-label="Close">×</button>
-      <h1>Adrian <em>Luk</em></h1>
+      <div class="hero__head">
+        <img class="avatar" src="images/adrian.jpg" alt="Adrian Luk" width="400" height="400">
+        <h1>Adrian <em>Luk</em></h1>
+      </div>
       <p class="about">Hey, I'm Adrian. I study Software Engineering at UWaterloo. I mostly build full stack web apps and applied AI tools. When I'm not coding, I'm usually out golfing or playing table tennis or badminton.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://github.com/AdrianLuk12" target="_blank" rel="noopener"><svg><use href="#icon-github"/></svg>GitHub</a>
@@ -149,10 +152,6 @@
   </footer>
 
   <main class="fallback" id="fallback" hidden>
-    <div class="fallback__notice">
-      <strong>Your browser can’t paint HTML into canvas yet.</strong>
-      In Chrome 156+, turn on <code>chrome://flags/#canvas-draw-element</code> and <code>chrome://flags/#enable-experimental-web-platform-features</code>, relaunch, and reload this page. Here is the plain HTML version for now.
-    </div>
     <div class="fallback__grid" id="fallbackGrid"></div>
   </main>
 

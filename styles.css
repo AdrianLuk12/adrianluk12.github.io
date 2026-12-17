@@ -97,6 +97,9 @@
   .card.is-open .card__close { display: block; }
   
   .card--hero { width: 460px; padding: 28px 30px 30px; }
+  .hero__head { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; }
+  .hero__head h1 { margin: 0; font-size: 54px; min-width: 0; }
+  .avatar { flex: none; width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); }
   .about { font-size: 16.5px; line-height: 1.55; color: var(--ink) !important; margin-bottom: 4px !important; }
   
   
@@ -175,12 +178,9 @@
   .copyright { margin: 0; padding: 6px 12px; border-radius: 10px; background: rgba(12, 39, 33, 0.85); color: rgba(233, 246, 239, 0.75); font-size: 12px; pointer-events: none !important; }
   
   .fallback { position: fixed; inset: 0; overflow: auto; padding: 84px 20px 80px; z-index: 1; }
-  .fallback__notice { max-width: 1100px; margin: 0 auto 22px; padding: 14px 18px; border-radius: 14px; background: var(--banana); color: var(--ink); font-size: 14px; }
-  .fallback__notice strong { display: block; margin-bottom: 4px; }
-  .fallback__notice code { font-size: 12px; background: rgba(15, 42, 36, 0.1); padding: 1px 5px; border-radius: 5px; }
   .fallback__grid { max-width: 1100px; margin: 0 auto; columns: 340px; column-gap: 20px; }
   .fallback__grid .card { width: auto; margin-bottom: 20px; break-inside: avoid; cursor: default; box-shadow: 0 10px 24px rgba(4, 18, 14, 0.35); }
-  .fallback__grid .card--hero h1 { font-size: 52px; }
+  .fallback__grid .card--hero h1 { font-size: 48px; }
   body.no-hic #stage { display: none; }
   
   @media (max-width: 720px) {
